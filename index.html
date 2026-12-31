@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق الحافظ - رواية ورش عن نافع</title>
+<style>
+  :root {
+    --bg-main: #f5efe6;
+    --bg-card: #fffdf9;
+    --bg-soft: #e8dfd1;
+    --brown-dark: #4a3525;
+    --brown-mid: #7a563c;
+    --brown-light: #a67c52;
+    --text-main: #2e2016;
+    --text-muted: #6e5846;
+    --err-hifz: #c0392b;
+    --err-tajweed: #1d6fa5;
+    --ok-green: #2e7d32;
+    --border: #d8cbb8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+    color: #fffdf9;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(74, 53, 37, 0.2);
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    color: #e8dfd1;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    background: var(--bg-soft);
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav button {
+    background: var(--bg-card);
+    color: var(--brown-dark);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+
+  nav button.active, nav button:hover {
+    background: var(--brown-mid);
+    color: #fff;
+    border-color: var(--brown-dark);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(74, 53, 37, 0.06);
+  }
+
+  .card h2 {
+    color: var(--brown-dark);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--bg-soft);
+    padding-bottom: 6px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-box {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--brown-mid);
+  }
+
+  .stat-box .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--brown-dark);
+  }
+
+  .btn {
+    background: var(--brown-mid);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+
+  .btn:hover { background: var(--brown-dark); }
+  .btn-outline {
+    background: transparent;
+    color: var(--brown-dark);
+    border: 1px solid var(--brown-mid);
+  }
+  .btn-outline:hover { background: var(--bg-soft); }
+  .btn-danger { background: var(--err-hifz); }
+  .btn-blue { background: var(--err-tajweed); }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .row-2 { grid-template-columns: 1fr; }
+  }
+
+  .list-item {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .badge-hifz { background: var(--err-hifz); }
+  .badge-tajweed { background: var(--err-tajweed); }
+  .badge-ok { background: var(--ok-green); }
+  .badge-brown { background: var(--brown-light); }
+
+  .progress-bar {
+    width: 100%;
+    height: 14px;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--brown-mid);
+    width: 0%;
+    transition: 0.3s;
+  }
+
+  /* التسميع الصوتي وتلوين الكلمات */
+  .ayah-words {
+    font-size: 1.35rem;
+    line-height: 2.2;
+    padding: 14px;
+    background: var(--bg-main);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  .word-chip {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.15s;
+  }
+
+  .word-chip:hover {
+    border-color: var(--brown-light);
+    background: var(--bg-soft);
+  }
+
+  .word-hifz {
+    color: #fff;
+    background: var(--err-hifz);
+    font-weight: bold;
+  }
+
+  .word-tajweed {
+    color: #fff;
+    background: var(--err-tajweed);
+    font-weight: bold;
+  }
+
+  .tasbih-display {
+    text-align: center;
+    padding: 24px 10px;
+  }
+
+  .tasbih-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--brown-mid), var(--brown-dark));
+    color: #fff;
+    border: 6px solid var(--bg-soft);
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(74, 53, 37, 0.25);
+    user-select: none;
+  }
+
+  .tasbih-circle:active {
+    transform: scale(0.95);
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>رفيق الحافظ – برواية ورش عن نافع</h1>
+  <p>متابعة الحفظ والمراجعة، الاختبارات الشهرية، المتشابهات، والأحكام</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('dashboard', this)">الرئيسية</button>
+  <button onclick="showTab('wird', this)">المراجعة والختمة</button>
+  <button onclick="showTab('exams', this)">الاختبارات وتقييم الأستاذة</button>
+  <button onclick="showTab('recite', this)">التسميع الصوتي</button>
+  <button onclick="showTab('generator', this)">مولّد الاختبار</button>
+  <button onclick="showTab('mutashabihat', this)">المتشابهات</button>
+  <button onclick="showTab('ahkam', this)">دروس الأحكام</button>
+  <button onclick="showTab('tasbih', this)">السبحة والأذكار</button>
+</nav>
+
+<div class="container">
+
+  <!-- 1. الرئيسية -->
+  <section id="dashboard" class="section active">
+    <div class="card">
+      <h2>ملخص التقدم</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num" id="stat-ahzab">0 / 60</div>
+          <div class="label">الأحزاب المحفوظة</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-exams">0</div>
+          <div class="label">الاختبارات المسجلة</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--err-hifz);" id="stat-err-hifz">0</div>
+          <div class="label">أخطاء الحفظ (أحمر)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color:var(--err-tajweed);" id="stat-err-tajweed">0</div>
+          <div class="label">أخطاء الأحكام (أزرق)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>دليل الألوان</h2>
+      <p><span class="badge badge-hifz">أحمر</span> خطأ في الحفظ أو نسيان كلمة أو آية.</p>
+      <p style="margin-top:8px;"><span class="badge badge-tajweed">أزرق</span> خطأ في أحكام التجويد برواية ورش (نقل، مد، غنة، إمالة، راءات، لامات...).</p>
+    </div>
+  </section>
+
+  <!-- 2. برنامج المراجعة والختمة -->
+  <section id="wird" class="section">
+    <div class="card">
+      <h2>تقدم الحفظ وورد الختمة</h2>
+      <label>عدد الأحزاب المحفوظة حالياً (من 60):</label>
+      <input type="number" id="input-ahzab" min="0" max="60" value="0" onchange="saveWird()">
+      <div class="progress-bar"><div class="progress-fill" id="hifz-progress"></div></div>
+
+      <label style="margin-top:12px; display:block;">ورد الحفظ الجديد اليوم:</label>
+      <input type="text" id="wird-new" placeholder="مثال: نصف ثمن من سورة البقرة" oninput="saveWird()">
+
+      <label>ورد المراجعة القريبة والبعيدة:</label>
+      <input type="text" id="wird-rev" placeholder="مثال: مراجعة الحزب 1 و 2" oninput="saveWird()">
+
+      <label>ورد الختمة (قراءة برواية ورش):</label>
+      <input type="text" id="wird-khatma" placeholder="مثال: حزب واحد يومياً - وصلت للحزب 5" oninput="saveWird()">
+
+      <button class="btn" onclick="saveWird(); alert('تم حفظ الورد بنجاح')">حفظ الورد اليومي</button>
+    </div>
+  </section>
+
+  <!-- 3. الاختبارات الشهرية وتقييم الأستاذة -->
+  <section id="exams" class="section">
+    <div class="card">
+      <h2>إضافة اختبار شهري وتقييم الأستاذة</h2>
+      <div class="row-2">
+        <div>
+          <label>تاريخ الاختبار:</label>
+          <input type="date" id="exam-date">
+        </div>
+        <div>
+          <label>نطاق الاختبار (السور / الأحزاب):</label>
+          <input type="text" id="exam-scope" placeholder="مثال: من الحزب 1 إلى 5">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>العلامة (مثلاً من 20):</label>
+          <input type="number" id="exam-score" placeholder="18">
+        </div>
+        <div>
+          <label>نوع الخطأ الرئيسي المسجل:</label>
+          <select id="exam-err-type">
+            <option value="hifz">خطأ حفظ (أحمر)</option>
+            <option value="tajweed">خطأ حكم تجويدي (أزرق)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>عدد أخطاء الحفظ (أحمر):</label>
+          <input type="number" id="exam-err-hifz" value="0" min="0">
+        </div>
+        <div>
+          <label>عدد أخطاء الأحكام (أزرق):</label>
+          <input type="number" id="exam-err-tajweed" value="0" min="0">
+        </div>
+      </div>
+      <label>موضع الأخطاء وملاحظات الأستاذة:</label>
+      <textarea id="exam-notes" rows="3" placeholder="مثال: سورة البقرة آية 142 (خطأ حفظ) - ترك النقل في (منَ انَّاس)"></textarea>
+      <button class="btn" onclick="addExam()">حفظ نتيجة الاختبار</button>
+    </div>
+
+    <div class="card">
+      <h2>سجل الاختبارات السابقة</h2>
+      <div id="exams-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. التسميع الصوتي وتحديد الأخطاء -->
+  <section id="recite" class="section">
+    <div class="card">
+      <h2>التسميع وتلوين الأخطاء (أحمر للحفظ / أزرق للأحكام)</h2>
+      <label>اختر الآية أو المقطع للتسميع (أو اكتب أي آية):</label>
+      <select id="recite-preset" onchange="loadPresetAyah()">
+        <option value="0">سورة الفاتحة (ورش)</option>
+        <option value="1">سورة الإخلاص</option>
+        <option value="2">آية الكرسي (مقطع)</option>
+      </select>
+      <textarea id="recite-text" rows="2"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn" onclick="renderReciteWords()">تجهيز الآية للتسميع</button>
+        <button class="btn btn-outline" onclick="startSpeechRecite()" id="btn-mic">🎤 ابدأ التسميع الصوتي</button>
+      </div>
+
+      <p style="font-size:0.85rem; color:var(--text-muted);">
+        انقر على أي كلمة أثناء أو بعد التلاوة: نقرة واحدة = <b style="color:var(--err-hifz);">أحمر (خطأ حفظ)</b> | نقرتان = <b style="color:var(--err-tajweed);">أزرق (خطأ حكم)</b> | نقرة ثالثة = إزالة التلوين.
+      </p>
+
+      <div class="ayah-words" id="recite-words"></div>
+      <div id="speech-result" style="font-size:0.9rem; color:var(--brown-dark); margin-top:8px;"></div>
+    </div>
+  </section>
+
+  <!-- 5. مولد الاختبار الذاتي حسب الأحزاب -->
+  <section id="generator" class="section">
+    <div class="card">
+      <h2>مولّد الاختبار الذاتي (من حزب ... إلى حزب ...)</h2>
+      <div class="row-2">
+        <div>
+          <label>من الحزب:</label>
+          <input type="number" id="gen-from" min="1" max="60" value="1">
+        </div>
+        <div>
+          <label>إلى الحزب:</label>
+          <input type="number" id="gen-to" min="1" max="60" value="10">
+        </div>
+      </div>
+      <label>عدد الأسئلة المطلوبة:</label>
+      <input type="number" id="gen-count" min="1" max="10" value="3">
+      <button class="btn" onclick="generateTest()">ولّد الاختبار الآن</button>
+    </div>
+
+    <div class="card hidden" id="gen-result-card">
+      <h2>أسئلة الاختبار المولّدة</h2>
+      <div id="gen-questions"></div>
+    </div>
+  </section>
+
+  <!-- 6. بنك المتشابهات الجاهز برواية ورش -->
+  <section id="mutashabihat" class="section">
+    <div class="card">
+      <h2>بنك المتشابهات الجاهز (برواية ورش)</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+        يمكنك إخفاء المواضع لاختبار نفسك قبل الامتحان.
+      </p>
+      <div id="mutashabihat-list"></div>
+    </div>
+  </section>
+
+  <!-- 7. دروس الأحكام برواية ورش -->
+  <section id="ahkam" class="section">
+    <div class="card">
+      <h2>دروس الأحكام الواجب إتقانها (رواية ورش)</h2>
+      <div id="ahkam-list"></div>
+    </div>
+  </section>
+
+  <!-- 8. السبحة والأذكار -->
+  <section id="tasbih" class="section">
+    <div class="card tasbih-display">
+      <h2>السبحة الإلكترونية</h2>
+      <select id="tasbih-phrase" style="max-width:300px; margin:10px auto;">
+        <option>سبحان الله وبحمده</option>
+        <option>أستغفر الله وأتوب إليه</option>
+        <option>لا إله إلا الله وحده لا شريك له</option>
+        <option>اللهم صل وسلم على نبينا محمد</option>
+      </select>
+      <div class="tasbih-circle" id="tasbih-count" onclick="incrementTasbih()">0</div>
+      <button class="btn btn-outline" onclick="resetTasbih()">تصفير العداد</button>
+    </div>
+
+    <div class="card">
+      <h2>أذكار الصباح والمساء (مختارة)</h2>
+      <div class="list-item"><div><b>آية الكرسي:</b> تُقرأ صباحاً ومساءً وعند النوم وبعد كل صلاة.</div></div>
+      <div class="list-item"><div><b>المعوذات (الإخلاص، الفلق، الناس):</b> ثلاث مرات صباحاً ومساءً.</div></div>
+      <div class="list-item"><div><b>سيد الاستغفار:</b> «اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك...»</div></div>
+      <div class="list-item"><div><b>بسم الله الذي لا يضر مع اسمه شيء...</b> ثلاث مرات صباحاً ومساءً.</div></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // --- التنقل بين الأقسام ---
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // --- بيانات المتشابهات الجاهزة (مع رقم الحزب) ---
+  const MUTASHABIHAT_DB = [
+    {
+      hizb: 1,
+      title: "وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا...",
+      places: "1) البقرة آية 14: (...وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ)\n2) البقرة آية 76: (...وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ)"
+    },
+    {
+      hizb: 2,
+      title: "وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا",
+      places: "1) البقرة آية 48: (...وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ)\n2) البقرة آية 123: (...وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ)"
+    },
+    {
+      hizb: 5,
+      title: "ذَٰلِكَ بِأَنَّهُمْ كَانُوا يَكْفُرُونَ بِآيَاتِ اللَّهِ...",
+      places: "1) البقرة آية 61: (...وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ الْحَقِّ)\n2) آل عمران آية 21: (...وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ حَقٍّ)"
+    },
+    {
+      hizb: 10,
+      title: "أَمَّن يُجِيبُ / أَفَلَا تَذَكَّرُونَ / أَفَلَا تَعْقِلُونَ",
+      places: "تنبيه في الحزب 10 (الأنعام/الأعراف): ضبط خواتيم الآيات ومواضع (لَعَلَّكُمْ تَذَكَّرُونَ) و(لَعَلَّكُمْ تَعْقِلُونَ)."
+    },
+    {
+      hizb: 22,
+      title: "وَلَا تَقْتُلُوا أَوْلَادَكُمْ...",
+      places: "1) الأنعام آية 151: (...مِّنْ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ)\n2) الإسراء آية 31: (...خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ)"
+    },
+    {
+      hizb: 59,
+      title: "سَنُقْرِئُكَ فَلَا تَنسَىٰ / قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+      places: "سورة الأعلى: تذكّر أن (وَنُيَسِّرُكَ لِلْيُسْرَىٰ) قبل (فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ)."
+    }
+  ];
+
+  // --- بنك أسئلة لمولد الاختبار ---
+  const QUESTIONS_BANK = [
+    { hizb: 1, q: "أكمل من قوله تعالى في البقرة: ﴿وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ...﴾", a: "قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ، أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِن لَّا يَشْعُرُونَ." },
+    { hizb: 1, q: "متشابهات (حزب 1): اذكر الفرق بين آيتي (وَإِذَا لَقُوا الَّذِينَ آمَنُوا) في سورة البقرة؟", a: "الأولى (14): وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ. الثانية (76): وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ." },
+    { hizb: 2, q: "أكمل من قوله تعالى: ﴿وَإِذِ ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ...﴾", a: "فَأَتَمَّهُنَّ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا..." },
+    { hizb: 3, q: "أكمل من قوله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ...﴾", a: "كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ." },
+    { hizb: 5, q: "أكمل من سورة آل عمران: ﴿قُلْ إِن كُنتُمْ تُحِبُّونَ اللَّهَ...﴾", a: "فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ." },
+    { hizb: 10, q: "أين وردت آية (وَلَا تَقْتُلُوا أَوْلَادَكُم مِّنْ إِمْلَاقٍ)؟", a: "في سورة الأنعام آية 151 (بصيغة: نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ)." },
+    { hizb: 58, q: "أكمل من سورة النبأ: ﴿إِنَّ لِلْمُتَّقِينَ مَفَازًا...﴾", a: "حَدَائِقَ وَأَعْنَابًا * وَكَوَاعِبَ أَتْرَابًا * وَكَأْسًا دِهَاقًا." },
+    { hizb: 60, q: "أكمل من سورة الضحى: ﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ...﴾", a: "وَوَجَدَكَ ضَالًّا فَهَدَىٰ * وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ." }
+  ];
+
+  // --- دروس الأحكام برواية ورش ---
+  const AHKAM_LESSONS = [
+    "أحكام النون الساكنة والتنوين",
+    "أحكام الميم الساكنة",
+    "أحكام المدود (المد البدل: 2، 4، 6 عند ورش)",
+    "النقل (نقل حركة الهمز إلى الساكن قبلها)",
+    "التقليل والإمالة (ذوات الياء، الراءات)",
+    "أحكام الراءات (ترقيق الراء عند ورش)",
+    "أحكام اللامات (تغليظ اللام عند ورش)",
+    "مخارج الحروف وصفاتها"
+  ];
+
+  // --- التسميع الصوتي ---
+  const PRESET_AYAHS = [
+    "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ مَالِكِ يَوْمِ الدِّينِ",
+    "قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+    "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ"
+  ];
+
+  function loadPresetAyah() {
+    const idx = document.getElementById('recite-preset').value;
+    document.getElementById('recite-text').value = PRESET_AYAHS[idx];
+    renderReciteWords();
+  }
+
+  function renderReciteWords() {
+    const text = document.getElementById('recite-text').value.trim();
+    const box = document.getElementById('recite-words');
+    box.innerHTML = "";
+    if (!text) return;
+    text.split(/\s+/).forEach(word => {
+      const span = document.createElement('span');
+      span.className = 'word-chip';
+      span.textContent = word;
+      span.dataset.state = '0';
+      span.onclick = () => {
+        if (span.dataset.state === '0') {
+          span.dataset.state = '1';
+          span.className = 'word-chip word-hifz'; // أحمر
+        } else if (span.dataset.state === '1') {
+          span.dataset.state = '2';
+          span.className = 'word-chip word-tajweed'; // أزرق
+        } else {
+          span.dataset.state = '0';
+          span.className = 'word-chip';
+        }
+      };
+      box.appendChild(span);
+    });
+  }
+
+  function startSpeechRecite() {
+    const SpeechRec = window.SpeechRecognition || wind
